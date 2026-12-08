@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: zekor
+      POSTGRES_USER: zekor
+      POSTGRES_PASSWORD: zekor_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - zekor_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zekor -d zekor"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  zekor_postgres:

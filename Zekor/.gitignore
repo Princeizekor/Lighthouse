@@ -1,0 +1,10 @@
+node_modules
+.next
+.env
+.env.local
+private-uploads/*
+!private-uploads/.gitkeep
+*.zip
+coverage
+.qa
+.zekor-data
